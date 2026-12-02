@@ -12,6 +12,7 @@ class Day2 extends Puzzle {
   wayPointsSequence: Color[];
   distancesOfColors: Map<string, number>; // string is pair of colors that are mapped
   program: Color[];
+
   constructor(inputPath: string) {
     super(inputPath);
     this.wayPointsSequence = 'roygbv'.split('').map((x) => x as Color);
@@ -44,14 +45,15 @@ class Day2 extends Puzzle {
         });
     });
   }
+
   key(tuple: [Color, Color]): string {
     return `${tuple[0]}-${tuple[1]}`;
   }
 
-  solvePart1() {
+  getDistance(program: Color[]) {
     let result = 0;
     let currentColor: Color = Color.Red;
-    this.program.forEach((nextColor) => {
+    program.forEach((nextColor) => {
       result +=
         this.distancesOfColors.get(this.key([currentColor, nextColor])) ?? 0;
       currentColor = nextColor;
@@ -59,8 +61,14 @@ class Day2 extends Puzzle {
     return result;
   }
 
+  solvePart1() {
+    return this.getDistance(this.program);
+  }
+
   solvePart2() {
-    return 42;
+    let sortOrder = this.wayPointsSequence.slice(1).concat(Color.Red); // move Red at the very end
+    this.program.sort((a, b) => sortOrder.indexOf(b) - sortOrder.indexOf(a));
+    return this.getDistance(this.program);
   }
 }
 
