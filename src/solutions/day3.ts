@@ -11,12 +11,16 @@ class Day3 extends Puzzle {
   }
 
   solvePart1() {
+    return this.reduceMatrix((r, c) =>
+      this.getNumberOfSquaresWithGivenUpperLeftCorner(r, c),
+    );
+  }
+
+  reduceMatrix(f: (rowIndex: number, columnIndex: number) => number) {
     let result = 0;
     for (let r = 0; r <= this.rMax; r++)
       for (let c = 0; c <= this.cMax; c++)
-        if (this.inputMatrix[r][c] === '#')
-          result =
-            result + this.getNumberOfSquaresWithGivenUpperLeftCorner(r, c);
+        if (this.inputMatrix[r][c] === '#') result = result + f(r, c);
     return result;
   }
 
@@ -55,22 +59,15 @@ class Day3 extends Puzzle {
   }
 
   solvePart2() {
-    let result = 0;
-    for (let r = 0; r <= this.rMax; r++)
-      for (let c = 0; c <= this.cMax; c++)
-        if (this.inputMatrix[r][c] === '#')
-          result =
-            result +
-            this.getNumberOfRotatedSquaresWithGivenUpperLeftCorner(r, c);
-    return result;
+    return this.reduceMatrix((r, c) =>
+      this.getNumberOfRotatedSquaresWithGivenUpperLeftCorner(r, c),
+    );
   }
 
   getNumberOfRotatedSquaresWithGivenUpperLeftCorner(
     rowIndex: number,
     columnIndex: number,
   ): number {
-    // where to seatch for the possible positions? for the lower left: only go down (if you dont go down, the other point is the upper left)
-    // go left and right to the side
     let numberOfSquares = 0;
     for (let rOffset = 1; rOffset <= this.rMax - rowIndex; rOffset++) {
       for (let cOffset = 0; cOffset <= columnIndex; cOffset++)
@@ -88,5 +85,5 @@ class Day3 extends Puzzle {
 }
 
 const day3 = new Day3('input/day3/day3.txt');
-// console.log('Solution Part 1: ' + day3.solvePart1());
+console.log('Solution Part 1: ' + day3.solvePart1());
 console.log('Solution Part 2: ' + day3.solvePart2());

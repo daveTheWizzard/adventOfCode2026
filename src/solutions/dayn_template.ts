@@ -10,7 +10,7 @@ class DayN extends Puzzle {
     }
 }
 
-const dayN = new DayN('input/day1.txt');
+const dayN = new DayN('input/day1/day1.txt');
 console.log("Solution Part 1: " + dayN.solvePart1());
 console.log("Solution Part 2: " + dayN.solvePart2());
 
