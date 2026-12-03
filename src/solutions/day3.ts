@@ -55,43 +55,38 @@ class Day3 extends Puzzle {
   }
 
   solvePart2() {
-  /*   let result = 0;
-    for (const [position, symbol] of this.positionToSymbol) {
-      if (symbol === Symbol.Tree)
-        result =
-          result +
-          this.getNumberOfPossiblyRotatedSquaresWithUpperLeftCornerAtGivenPosition(
-            this.toTuple(position),
-          );
-    }
-    return result; */
-    return 42;
+    let result = 0;
+    for (let r = 0; r <= this.rMax; r++)
+      for (let c = 0; c <= this.cMax; c++)
+        if (this.inputMatrix[r][c] === '#')
+          result =
+            result +
+            this.getNumberOfRotatedSquaresWithGivenUpperLeftCorner(r, c);
+    return result;
   }
 
-/*   getNumberOfPossiblyRotatedSquaresWithUpperLeftCornerAtGivenPosition(
-    position: [number, number],
+  getNumberOfRotatedSquaresWithGivenUpperLeftCorner(
+    rowIndex: number,
+    columnIndex: number,
   ): number {
     // where to seatch for the possible positions? for the lower left: only go down (if you dont go down, the other point is the upper left)
     // go left and right to the side
     let numberOfSquares = 0;
-    for (
-      let sideLength = 1;
-      sideLength < this.dimensions[0] - position[0];
-      sideLength++
-    ) {
-      if (
-        this.doPositionsContainOnlyTrees([
-          [position[0] + sideLength, position[1]], // lower left corner
-          [position[0], position[1] + sideLength], // upper right corneer
-          [position[0] + sideLength, position[1] + sideLength], // lower right corner
-        ])
-      )
-        numberOfSquares++;
+    for (let rOffset = 1; rOffset <= this.rMax - rowIndex; rOffset++) {
+      for (let cOffset = 0; cOffset <= columnIndex; cOffset++)
+        if (
+          this.doPositionsContainOnlyTrees([
+            [rowIndex + rOffset, columnIndex - cOffset], // lower left corner
+            [rowIndex + rOffset + cOffset, columnIndex - cOffset + rOffset], // lower right corner
+            [rowIndex + cOffset, columnIndex + rOffset], // upper right corner
+          ])
+        )
+          numberOfSquares++;
     }
     return numberOfSquares;
-  } */
-} 
+  }
+}
 
-const day3 = new Day3('input/day3.txt');
-console.log('Solution Part 1: ' + day3.solvePart1());
+const day3 = new Day3('input/day3/day3.txt');
+// console.log('Solution Part 1: ' + day3.solvePart1());
 console.log('Solution Part 2: ' + day3.solvePart2());
