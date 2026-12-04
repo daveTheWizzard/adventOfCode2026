@@ -11,12 +11,12 @@ class Day4 extends Puzzle {
 
   minimalNumberOfInstructions(barcode: string[]): number {
     for (let nI = 1; nI <= barcode.length; nI++) {
-      if (this.numberOfInstructionsIsPossible(barcode, nI)) return nI;
+      if (this.isNumberOfInstructionsPossible(barcode, nI)) return nI;
     }
     throw new Error('Unreachable code reached');
   }
 
-  numberOfInstructionsIsPossible(
+  isNumberOfInstructionsPossible(
     barcode: string[],
     numberOfInstructions: number,
   ): boolean {
