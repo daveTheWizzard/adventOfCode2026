@@ -3,7 +3,7 @@ import { Puzzle } from '../core/Puzzle';
 class Day4 extends Puzzle {
   solvePart1() {
     let result = 0;
-    this.inputMatrix.forEach((line) => {
+    this.inputMatrix.forEach(line => {
       result += this.minimalNumberOfInstructions(line);
     });
     return result;
@@ -27,13 +27,13 @@ class Day4 extends Puzzle {
           (value, index) =>
             (this.mod(index, numberOfInstructions) ?? 0) === 0 && value !== '?',
         );
-      if (entries.some((v) => v !== entries[0])) return false;
+      if (entries.some(v => v !== entries[0])) return false;
     }
     return true;
   }
 
   solvePart2() {
-    return 42;
+    return this.minimalNumberOfInstructions(this.inputMatrix.flatMap(x => x))
   }
 }
 
