@@ -10,36 +10,24 @@ class Day4 extends Puzzle {
   }
 
   minimalNumberOfInstructions(barcode: string[]): number {
-    let firstQuestionmarkIndex = barcode.findIndex((x) => x === '?');
-    if (firstQuestionmarkIndex === -1)
-      return this.numberOfInstructions(barcode);
-    else {
-      let res = barcode.length;
-      'roygbv'.split('').forEach((color) => {
-        let modBarcode = [...barcode];
-        modBarcode.splice(firstQuestionmarkIndex, 1, color);
-        let numberOfInstructions = this.minimalNumberOfInstructions(modBarcode);
-        if (numberOfInstructions <= res) res = numberOfInstructions;
-      });
-      return res;
+    for (let nI = 1; nI <= barcode.length; nI++) {
+      if (this.numberOfInstructionsIsPossible(barcode, nI)) return nI;
     }
+    throw new Error('Unreachable code reached');
   }
 
-  numberOfInstructions(barcode: string[]): number {
-    for (let i = 0; i <= barcode.length; i++) {
-      let candidate = barcode.slice(0, i + 1);
-      if (this.isValidInstructionForBarcode(barcode, candidate)) return i + 1;
-    }
-    return NaN;
-  }
-
-  isValidInstructionForBarcode(
+  numberOfInstructionsIsPossible(
     barcode: string[],
-    instruction: string[],
+    numberOfInstructions: number,
   ): boolean {
-    for (const [index, color] of barcode.entries()) {
-      if (color !== instruction[this.mod(index, instruction.length)])
-        return false;
+    for (let i = 0; i < numberOfInstructions; i++) {
+      let entries = barcode
+        .slice(i)
+        .filter(
+          (value, index) =>
+            (this.mod(index, numberOfInstructions) ?? 0) === 0 && value !== '?',
+        );
+      if (entries.some((v) => v !== entries[0])) return false;
     }
     return true;
   }
