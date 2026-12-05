@@ -1,11 +1,27 @@
 {
   "compilerOptions": {
+    /* Language and runtime */
     "target": "ES2022",
-    "downlevelIteration": true,
+    "lib": ["ES2022", "ESNext.Iterator"],
     "module": "CommonJS",
-    "outDir": "out",
+    "moduleResolution": "Node",
+
+    /* Input and output */
     "rootDir": "src",
+    "outDir": "out",
+
+    /* Type checking */
+    "strict": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noUncheckedIndexedAccess": true,
+
+    /* Source maps */
     "sourceMap": true,
+
+    /* Node.js */
     "types": ["node"]
   },
   "include": ["src/**/*"]

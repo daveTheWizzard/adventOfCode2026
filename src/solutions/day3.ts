@@ -7,7 +7,7 @@ class Day3 extends Puzzle {
   constructor(inputPath: string) {
     super(inputPath);
     this.cMax = this.inputMatrix.length - 1;
-    this.rMax = this.inputMatrix[0].length - 1;
+    this.rMax = this.inputMatrix[0]!.length - 1;
   }
 
   solvePart1() {
@@ -20,7 +20,7 @@ class Day3 extends Puzzle {
     let result = 0;
     for (let r = 0; r <= this.rMax; r++)
       for (let c = 0; c <= this.cMax; c++)
-        if (this.inputMatrix[r][c] === '#') result = result + f(r, c);
+        if (this.inputMatrix[r]![c] === '#') result = result + f(r, c);
     return result;
   }
 
@@ -54,7 +54,7 @@ class Day3 extends Puzzle {
     return (
       rowIndex <= this.rMax &&
       columnIndex <= this.cMax &&
-      this.inputLines[rowIndex][columnIndex] === '#'
+      this.inputLines[rowIndex]![columnIndex] === '#'
     );
   }
 

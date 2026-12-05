@@ -16,7 +16,7 @@ class Day2 extends Puzzle {
   constructor(inputPath: string) {
     super(inputPath);
     this.wayPointsSequence = 'roygbv'.split('').map((x) => x as Color);
-    this.program = this.inputMatrix[0].map((x) => x as Color);
+    this.program = this.inputMatrix[0]!.map((x) => x as Color);
     this.distancesOfColors = new Map();
     this.setDistancesOfColors();
   }

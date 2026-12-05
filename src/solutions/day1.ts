@@ -4,7 +4,7 @@ class Day1 extends Puzzle {
   solvePart1() {
     const tuples = this.getIdsAndOccurences()
     tuples.sort((a, b) => b[1] - a[1])
-    return tuples[0][0] * tuples[1][0] * tuples[2][0]
+    return tuples[0]![0] * tuples[1]![0] * tuples[2]![0]
   }
 
    getIdsAndOccurences(){
@@ -20,7 +20,7 @@ class Day1 extends Puzzle {
   solvePart2() {
     const tuples = this.getIdsAndOccurences()
     tuples.sort((a, b) => a[1] - b[1])
-    return tuples[0][0] * tuples[1][0] * tuples[2][0]
+    return tuples[0]![0] * tuples[1]![0] * tuples[2]![0]
   }
 }
 

@@ -18,7 +18,7 @@ export abstract class Puzzle {
     }
 
     transpose(matrix: any[][]): any[][]{
-        return matrix[0].map((_, colIndex) => matrix.map(row => row[colIndex]));
+        return matrix[0]!.map((_, colIndex) => matrix.map(row => row[colIndex]));
     }
 
     printMap(map: string[][]) {
