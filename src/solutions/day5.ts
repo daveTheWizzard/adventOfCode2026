@@ -5,7 +5,7 @@ class Day5 extends Puzzle {
 
   constructor(inputPath: string) {
     super(inputPath);
-    this.instructions = this.inputLines[0].split(' ');
+    this.instructions = this.inputLines[0]!.split(' ');
     this.instructions = this.instructions.map((i) => i.slice(1, i.length - 1));
   }
 
@@ -16,9 +16,9 @@ class Day5 extends Puzzle {
       for (let i2 = 0; i2 < numberOfInstructions; i2++) {
         for (let i3 = 0; i3 < numberOfInstructions; i3++) {
           let number = this.executeInstructions([
-            this.instructions[i1],
-            this.instructions[i2],
-            this.instructions[i3],
+            this.instructions[i1]!,
+            this.instructions[i2]!,
+            this.instructions[i3]!,
           ]);
           possibleNumbers.add(number);
         }
@@ -64,7 +64,26 @@ class Day5 extends Puzzle {
   }
 
   solvePart2() {
-    return 42;
+    let explored = new Set<number>();
+    let unexplored = new Set<number>([1]);
+    while (unexplored.size > 0) {
+      let unexploredValue = unexplored.values().next().value;
+      for (const instruction of this.instructions) {
+        let newCandidate = this.executeInstruction(
+          unexploredValue!,
+          instruction,
+        );
+        if (
+          newCandidate.toString().length <= 4 &&
+          !explored.has(newCandidate)
+        )
+          unexplored.add(newCandidate);
+      }
+      unexplored.delete(unexploredValue!);
+      explored.add(unexploredValue!);
+    }
+    let result = explored.values().reduce((acc, res) => acc + res, 0);
+    return result;
   }
 }
 
