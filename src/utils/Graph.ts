@@ -48,6 +48,34 @@ export class Graph {
     return [...result.values()];
   }
 
+  getShortestPath(source: number, target: number): number[] | undefined {
+    const visited: Set<number> = new Set();
+    // The queue contains the known paths from start (first entry is the target, second entry is the path)
+    const queue: [number, number[]][] = [];
+    queue.push([source, [source]]);
+    visited.add(source);
+    while (queue.length > 0) {
+      const [currentNode, currentPath] = queue.shift()!;
+
+      if (currentNode === target) return currentPath;
+
+      for (const neighbour of this.getNeighbours(currentNode)) {
+        if (!visited.has(neighbour))
+          queue.push([neighbour, [...currentPath, neighbour]]);
+        visited.add(neighbour);
+      }
+    }
+    return undefined;
+  }
+
+  getLengthOfShortestPath(source: number, target: number): number | undefined{
+    let numberOfVisitedNodes =  this.getShortestPath(source, target)?.length;
+    if(numberOfVisitedNodes)
+      return numberOfVisitedNodes - 1
+    else
+      return undefined
+  }
+
   printGraph() {
     var nodes = this.adjacencyList.keys();
 
