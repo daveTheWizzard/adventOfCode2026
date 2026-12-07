@@ -1,3 +1,4 @@
+import { writeFileSync } from 'fs';
 import { Puzzle } from '../core/Puzzle';
 
 class Day7 extends Puzzle {
@@ -72,10 +73,50 @@ class Day7 extends Puzzle {
   }
 
   solvePart2() {
-    return 42;
+    let variables = this.getAllVariables();
+    let variableDefinitions = 'set I := 0..1;\n';
+    variables.forEach((v) => {
+      variableDefinitions += `var ${v}{I};\n`;
+    });
+    let constraints = '';
+    this.positions.forEach(([v, x, y]) => {
+      constraints += `subject to positionOf${v}X:\n`;
+      constraints += `${v}[0] = ${x};\n`;
+      constraints += `subject to positionOf${v}Y:\n`;
+      constraints += `${v}[1] = ${y};\n`;
+    });
+    this.from.forEach(([v, w, x, y]) => {
+      constraints += `subject to ${v}From${w}X:\n`;
+      constraints += `${v}[0] = ${w}[0] + ${x};\n`;
+      constraints += `subject to ${v}From${w}Y:\n`;
+      constraints += `${v}[1] = ${w}[1] + ${y};\n`;
+    });
+    this.between.forEach(([v, a, b]) => {
+      constraints += `subject to ${v}Between${a}And${b}{i in I}:\n`;
+      constraints += `${v}[i] = (${a}[i] + ${b}[i])/2;\n`;
+    });
+    let lp = variableDefinitions + "minimize Objective:\nX[0];\n" + constraints
+    lp += `\nsolve; \n\ndisplay X;\n\nend;`
+    writeFileSync('out/lip_day7.mod', lp);
+    // solve with glpsol --math lip_ay7.mod
+  }
+
+  getAllVariables(): string[] {
+    let result = new Set<string>();
+    this.positions.forEach(([n]) => result.add(n));
+    this.from.forEach(([n, m]) => {
+      result.add(n);
+      result.add(m);
+    });
+    this.between.forEach(([n, m, p]) => {
+      result.add(n);
+      result.add(m);
+      result.add(p);
+    });
+    return [...result];
   }
 }
 
 const day7 = new Day7('input/day7/input.txt');
-console.log('Solution Part 1: ' + day7.solvePart1());
+// console.log('Solution Part 1: ' + day7.solvePart1());
 console.log('Solution Part 2: ' + day7.solvePart2());
