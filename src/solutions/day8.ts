@@ -1,4 +1,3 @@
-import { off } from 'process';
 import { Puzzle } from '../core/Puzzle';
 
 class Day8 extends Puzzle {

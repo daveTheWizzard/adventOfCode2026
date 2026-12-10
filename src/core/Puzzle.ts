@@ -13,7 +13,7 @@ export abstract class Puzzle {
   mod = (n: number, m: number) => ((n % m) + m) % m;
 
   private load(path: string): string[] {
-    return require('fs').readFileSync(path, 'utf8').split('\n').filter(Boolean);
+    return require('fs').readFileSync(path, 'utf8').split('\n')
   }
 
   transpose(matrix: any[][]): any[][] {
@@ -24,8 +24,13 @@ export abstract class Puzzle {
     map.forEach((row) => console.log(row.join('') + '\n'));
   }
 
+  toString(matrix: any[][]) : string{
+    let string = matrix.map((row) => row.join(' ')).join('\n')
+    return string
+  }
+
   printMatrix(matrix: any[][]) {
-    console.log(matrix.map((row) => row.join(' ')).join('\n'));
+    console.log(this.toString(matrix))
   }
 
   abstract solvePart1(): any;

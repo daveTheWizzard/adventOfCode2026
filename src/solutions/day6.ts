@@ -34,14 +34,15 @@ class Day6 extends Puzzle {
 
   solvePart2() {
     let coordinates = this.getCoordinatesOfNodes();
-    let one = coordinates.find(([n, [x, y]]) => n === 1);
-    let two = coordinates.find(([n, [x, y]]) => n === 2);
-    let three = coordinates.find(([n, [x, y]]) => n === 3);
-    let light = coordinates.find(([n, [x, y]]) => n === 2026);
+    let one = coordinates.find(([n]) => n === 1);
+    let two = coordinates.find(([n]) => n === 2);
+    let three = coordinates.find(([n]) => n === 3);
+    let light = coordinates.find(([n]) => n === 2026);
     let rotated = coordinates.map(([n, [x, y]]) => [n, [40 - y, x]]); // rotate to the left (figured out by drawing it)
-    let newLight = rotated.find(([n, [x, y]]) => n === 2026);
-    let newOne = rotated.find(([n, [x, y]]) => n === 1);
-    // computed it by hand with the values above
+    let newLight = rotated.find(([n]) => n === 2026);
+    let newOne = rotated.find(([n]) => n === 1);
+    console.log(one, two, three, light, newLight, newOne)
+    // compute it by hand with the values above
   }
 
   getCoordinatesOfNodes() {
